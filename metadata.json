@@ -1,0 +1,6 @@
+{
+  "name": "Secure ROE Generator",
+  "description": "Client-side cybersecurity Rules of Engagement (ROE) document generator for penetration testers and security teams. Zero persistence, zero external transmission.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

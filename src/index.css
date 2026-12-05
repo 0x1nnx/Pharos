@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --oe-bg: #F5F5F5;
+    --oe-bg-secondary: #EAEAEF;
+    --oe-bg-card: #FFFFFF;
+    --oe-bg-inset: #F9F9FB;
+    --oe-bg-elevated: #E4E4EA;
+    --oe-border: #D4D4D8;
+    --oe-border-strong: #A1A1AA;
+    --oe-text: #18181B;
+    --oe-text-secondary: #3F3F46;
+    --oe-text-muted: #52525B;
+    --oe-primary: #7E22CE;
+    --oe-accent: #A855F7;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --oe-bg: #111113;
+    --oe-bg-secondary: #1B1B1F;
+    --oe-bg-card: #222226;
+    --oe-bg-inset: #16161A;
+    --oe-bg-elevated: #2A2A30;
+    --oe-border: #2F2F37;
+    --oe-border-strong: #43434D;
+    --oe-text: #F4F4F5;
+    --oe-text-secondary: #D4D4D8;
+    --oe-text-muted: #A1A1AA;
+    --oe-primary: #7E22CE;
+    --oe-accent: #A855F7;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--oe-bg);
+    color: var(--oe-text);
+    letter-spacing: 0.005em;
+  }
+
+  body {
+    background-color: var(--oe-bg);
+    color: var(--oe-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar synced with active theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--oe-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--oe-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--oe-text-muted);
+}
